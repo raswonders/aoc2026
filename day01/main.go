@@ -28,7 +28,8 @@ type CrateCount struct {
 	id string
 	value int
 }
-func getTopThreeCrates(crateStats map[string]int) ([]CrateCount, error) {
+
+func getSignificantCrates(crateStats map[string]int) ([]CrateCount, []CrateCount, error) {
 	crates := []CrateCount{}
 	for k, v := range crateStats {
 		crates = append(crates, CrateCount{id: k, value: v})
@@ -38,11 +39,24 @@ func getTopThreeCrates(crateStats map[string]int) ([]CrateCount, error) {
 		return a.value - b.value
 	})
 
-	return crates[len(crates) - 3:], nil
+	return crates[:3], crates[len(crates) - 3:], nil
+}
+
+func getProduct(crateCounts []CrateCount) int {
+	result := 1
+	for _, c := range crateCounts {
+		id, err := strconv.Atoi(c.id)
+		if err != nil {
+			panic(err)
+		}
+		result *= id
+	}
+
+	return result
 }
 
 func main() {
-	f, err := os.OpenFile("input.txt", os.O_RDONLY, 644) 
+	f, err := os.OpenFile("input.txt", os.O_RDONLY, 0644) 
 	if err != nil {
 		panic(err)
 	}
@@ -53,19 +67,14 @@ func main() {
 		panic(err)
 	}
 
-	topCrates, err := getTopThreeCrates(crateStats)
+	botCrates, topCrates, err := getSignificantCrates(crateStats)
 	if err != nil {
 		panic(err)
 	}
 
-	result := 1
-	for _, c := range topCrates {
-		id, err := strconv.Atoi(c.id)
-		if err != nil {
-			panic(err)
-		}
-		result *= id
-	}
+	topProduct := getProduct(topCrates) 
+	botProduct := getProduct(botCrates) 
 
-	fmt.Printf("Multiple of three most common crates is %d\n", result)
+	fmt.Printf("Multiple of three most common crates is %d\n", topProduct)
+	fmt.Printf("Multiple of three least common crates is %d\n", botProduct)
 }
