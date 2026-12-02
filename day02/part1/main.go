@@ -2,18 +2,12 @@ package main
 
 import (
 	"fmt"
-	"io"
-	"os"
 	"github.com/raswonders/aoc2026/day02/color"
+	"os"
 )
 
 func main() {
-	f, err := os.OpenFile("../input.txt", os.O_RDONLY, 0644)
-	if err != nil {
-		panic(err)
-	}
-
-	input, err := io.ReadAll(f)
+	input, err := os.ReadFile("../input.txt")
 	if err != nil {
 		panic(err)
 	}
