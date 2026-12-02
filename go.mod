@@ -1,3 +1,3 @@
-module github.com/raswonders/aoc2027
+module github.com/raswonders/aoc2026
 
 go 1.27.1
