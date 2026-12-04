@@ -42,11 +42,22 @@ func (f Forest) String() {
 	fmt.Printf("Pos: %d,%d\n", f.Spot.X, f.Spot.Y)
 }
 
-func (f *Forest) MoveRight() bool {
+func (f *Forest) MoveInRow() bool {
 	if f.Spot.X == f.Width-1 {
 		return false
 	}
 	f.Spot.X++
+	return true
+}
+
+func (f *Forest) MoveInRect(start int) bool {
+	if !f.MoveInRow() {
+		if !f.MoveDown() {
+			return false
+		}
+		f.Spot.X = start 
+		return true
+	}
 	return true
 }
 
@@ -59,7 +70,7 @@ func (f *Forest) MoveDown() bool {
 }
 
 func (f *Forest) MoveNext() bool {
-	if !f.MoveRight() {
+	if !f.MoveInRow() {
 		if !f.MoveDown() {
 			return false
 		}
@@ -76,10 +87,10 @@ func (f Forest) IsTree() bool {
 }
 
 func (f Forest) IsTreeAt(p Point) bool {
-	if p.X >= f.Width {
+	if p.X >= f.Width || p.X < 0 {
 		return false
 	}
-	if p.Y >= f.Height {
+	if p.Y >= f.Height || p.Y < 0 {
 		return false
 	}
 

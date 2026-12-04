@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	file, err := os.Open("../input.txt")
+	file, err := os.Open("input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -44,21 +44,23 @@ func main() {
 	for {
 		if f.IsTree() {
 			A = f.Spot
-			for f.MoveRight() {
-				if f.IsTree() {
-					B = f.Spot
-					V := forest.NewVector(A, B)
-					V90deg := forest.Rotate(V)	
-					C = A
-					C.AddVector(V90deg)
-					D = B
-					D.AddVector(V90deg)
-					if f.IsTreeAt(C) && f.IsTreeAt(D) {
-						squares++
+			if A.X < f.Width - 1 {
+				for f.MoveInRow() {
+					if f.IsTree() {
+						B = f.Spot
+						V := forest.NewVector(A, B)
+						V90deg := forest.Rotate(V)	
+						C = A
+						C.AddVector(V90deg)
+						D = B
+						D.AddVector(V90deg)
+						if f.IsTreeAt(C) && f.IsTreeAt(D) {
+							squares++
+						}
 					}
 				}
+				f.Spot = A
 			}
-			f.Spot = A
 		}
 
 		if !f.MoveNext() {
