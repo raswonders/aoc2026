@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	file, err := os.Open("input.txt")
+	file, err := os.Open("../input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -20,39 +20,51 @@ func main() {
 	for scanner.Scan() {
 		row := []byte(scanner.Text())
 		grid = append(grid, row)
-	} 
+	}
 	if err = scanner.Err(); err != nil {
 		panic(err)
 	}
 
 	f := forest.Forest{
-		Width: len(grid[0]),
+		Width:  len(grid[0]),
 		Height: len(grid),
-		Pos: [2]int{0, 0},
-		Grid: grid,
+		Spot:   forest.Point{X: 0, Y: 0},
+		Grid:   grid,
 	}
+
+	type Point = forest.Point
+	var (
+		A,
+		B,
+		C,
+		D Point
+	)
 
 	squares := 0
 	for {
-		square := forest.Square{} 
 		if f.IsTree() {
-			square.NW = f.Pos
+			A = f.Spot
 			for f.MoveRight() {
 				if f.IsTree() {
-					square.NE = f.Pos
-					square.CompleteSquare()
-					if f.IsTreeAt(square.SW) && f.IsTreeAt(square.SE) {
+					B = f.Spot
+					V := forest.NewVector(A, B)
+					V90deg := forest.Rotate(V)	
+					C = A
+					C.AddVector(V90deg)
+					D = B
+					D.AddVector(V90deg)
+					if f.IsTreeAt(C) && f.IsTreeAt(D) {
 						squares++
 					}
 				}
 			}
-			// move back where we left off 
-			f.Pos = square.NW
+			f.Spot = A
 		}
+
 		if !f.MoveNext() {
 			break
 		}
 	}
-	
+
 	fmt.Printf("Total number of squares in forest is %d\n", squares)
 }

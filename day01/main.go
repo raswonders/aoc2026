@@ -10,7 +10,7 @@ import (
 
 func getCrateStats(file *os.File) (map[string]int, error) {
 	crateStats := map[string]int{}
-	
+
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		id := scanner.Text()
@@ -19,13 +19,13 @@ func getCrateStats(file *os.File) (map[string]int, error) {
 
 	if err := scanner.Err(); err != nil {
 		return crateStats, err
-	} 
+	}
 
 	return crateStats, nil
 }
 
 type CrateCount struct {
-	id string
+	id    string
 	value int
 }
 
@@ -39,7 +39,7 @@ func getSignificantCrates(crateStats map[string]int) ([]CrateCount, []CrateCount
 		return a.value - b.value
 	})
 
-	return crates[:3], crates[len(crates) - 3:], nil
+	return crates[:3], crates[len(crates)-3:], nil
 }
 
 func getProduct(crateCounts []CrateCount) int {
@@ -56,7 +56,7 @@ func getProduct(crateCounts []CrateCount) int {
 }
 
 func main() {
-	f, err := os.OpenFile("input.txt", os.O_RDONLY, 0644) 
+	f, err := os.OpenFile("input.txt", os.O_RDONLY, 0644)
 	if err != nil {
 		panic(err)
 	}
@@ -72,8 +72,8 @@ func main() {
 		panic(err)
 	}
 
-	topProduct := getProduct(topCrates) 
-	botProduct := getProduct(botCrates) 
+	topProduct := getProduct(topCrates)
+	botProduct := getProduct(botCrates)
 
 	fmt.Printf("Multiple of three most common crates is %d\n", topProduct)
 	fmt.Printf("Multiple of three least common crates is %d\n", botProduct)
